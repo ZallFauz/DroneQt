@@ -21,6 +21,7 @@ qt_add_qml_module(appDrone
         Main.qml
         SOURCES dronebridge.h dronebridge.cpp
         SOURCES imageprovider.h imageprovider.cpp
+        SOURCES CSVWriter.h
         QML_FILES Display.qml
         QML_FILES DroneView.qml
 )

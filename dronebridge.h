@@ -7,6 +7,7 @@
 #include <imageprovider.h>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <CSVWriter.h>
 
 class DroneBridge : public QObject
 {
@@ -24,6 +25,8 @@ class DroneBridge : public QObject
     Q_PROPERTY(double rearLeftSpeed READ rearLeftSpeed NOTIFY dataChanged )
     Q_PROPERTY(double rearRightSpeed READ rearRightSpeed  NOTIFY dataChanged )
     Q_PROPERTY(double targetAltitude READ targetAltitude  NOTIFY dataChanged )
+    Q_PROPERTY(double x READ x NOTIFY dataChanged)
+    Q_PROPERTY(double y READ y NOTIFY dataChanged)
 
 public:
     explicit DroneBridge(QObject *parent = nullptr,   ImageProvider *image_provider = nullptr);
@@ -64,6 +67,10 @@ public:
 
     double batteryPercent() const;
 
+    double x() const;
+
+    double y() const;
+
 signals:
     void dataChanged();
     void imageReceived();
@@ -102,6 +109,10 @@ private:
 
     double m_targetAltitude;
     double m_batteryPercent;
+    double m_x;
+    double m_y;
+
+    CSVWriter m_csv;
 };
 
 #endif // DRONEBRIDGE_H

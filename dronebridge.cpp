@@ -14,6 +14,8 @@ DroneBridge::DroneBridge(QObject *parent, ImageProvider* image_provider)
         auto  payload =  sample .get_payload().as_string();
         QJsonDocument doc = QJsonDocument::fromJson(QString::fromStdString(payload).toUtf8());
         if(not doc.isNull() and doc.isObject()){
+            this->m_x = doc["x"].toDouble();
+            this->m_y = doc["y"].toDouble();
             this->m_altitude = doc["altitude"].toDouble();
             this->m_roll = doc["roll"].toDouble() * 180 / M_PI;
             this->m_pitch = doc["pitch"].toDouble() * 180 / M_PI;
@@ -27,6 +29,16 @@ DroneBridge::DroneBridge(QObject *parent, ImageProvider* image_provider)
             this->m_rearRightSpeed = doc["rr_speed"].toDouble();
             this->m_targetAltitude = doc["target_altitude"].toDouble();
             this->m_batteryPercent = doc["battery_percent"].toDouble();
+
+            double time = doc["time"].toDouble();
+
+            m_csv.newRow() << m_altitude <<  std::chrono::system_clock::now().time_since_epoch().count();
+            if(time > 30)
+            {
+                m_csv.writeToFile("data.csv");
+            }
+
+
 
 
             emit this->dataChanged();
@@ -175,4 +187,14 @@ double DroneBridge::targetAltitude() const
 double DroneBridge::batteryPercent() const
 {
     return m_batteryPercent;
+}
+
+double DroneBridge::x() const
+{
+    return m_x;
+}
+
+double DroneBridge::y() const
+{
+    return m_y;
 }

@@ -179,16 +179,16 @@ Rectangle {
                                 cardValue: drone.yaw
                             }
                             Card{
-                                cardName: "rollVel"
-                                cardValue: drone.rollVelocity
+                                cardName: "x"
+                                cardValue: drone.x
                             }
                             Card{
-                                cardName: "pitchVel"
-                                cardValue: drone.pitchVelocity
+                                cardName: "y"
+                                cardValue: drone.y
                             }
                             Card{
-                                cardName: "yawVel"
-                                cardValue: drone.yawVelocity
+                                cardName: "z"
+                                cardValue: drone.altitude
                             }
                             Card{
                                 cardName: "altitude"
